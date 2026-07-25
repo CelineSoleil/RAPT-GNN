@@ -1,0 +1,22 @@
+============================================================
+RISK ANALYSIS REPORT / 风险分析报告
+============================================================
+
+[Section 1] Detected Anomalies / 检测到的异常
+  Node 2 | score=0.747 | level=High / 高 | type=Warehouse | dominant anomaly=delay
+  Node 5 | score=0.586 | level=Medium / 中 | type=Farm | dominant anomaly=temperature
+  Node 21 | score=0.994 | level=Critical / 严重 | type=Logistics | dominant anomaly=delay
+  Node 22 | score=1.000 | level=Critical / 严重 | type=Farm | dominant anomaly=temperature
+  Node 23 | score=0.984 | level=Critical / 严重 | type=Farm | dominant anomaly=tampering
+
+[Section 2] Propagation Scope / 传播范围
+  Path: 2(0.75) -> 35(0.00) -> 2094(0.00) -> 321(0.00) -> 1589(0.00) -> 998(0.00)
+  Path: 5(0.59) -> 1805(0.00) -> 2482(0.00) -> 886(0.00) -> 416(0.00) -> 976(0.00)
+  Path: 21(0.99) -> 1516(0.00) -> 71(0.00)
+  Path: 22(1.00) -> 2884(0.00) -> 2188(0.00) -> 499(0.00) -> 1386(0.00) -> 1079(0.00)
+  Path: 23(0.98) -> 931(0.00) -> 2588(0.00) -> 1833(0.00) -> 677(0.00) -> 2276(0.00)
+
+[Section 3] Recommendations / 处置建议
+  - Audit carrier schedules; re-route pending shipments; notify downstream inventory managers. / 审计承运方排期；改道在途货物；通知下游库存管理方。
+  - Quarantine batches routed through the node in the last 72 h; inspect cold-chain equipment; verify sensor calibration. / 隔离近72小时经该节点运输批次；检查冷链设备；校验传感器。
+  - Freeze affected records; initiate provenance audit; cross-check ledger entries. / 冻结受影响记录；启动溯源审计；交叉核验台账。

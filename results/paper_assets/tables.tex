@@ -1,0 +1,54 @@
+\begin{table}[htbp]
+\centering
+\caption{Detection results on ASC-Sim (demo scale).}
+\label{tab:detection}
+\begin{tabular}{lccccc}
+\hline
+Method & Accuracy & Precision & Recall & F1 & AUC \\
+\hline
+IF & 0.729 & 0.380 & 0.242 & 0.296 & 0.625 \\
+LSTM-AE & 0.775 & 0.533 & 0.340 & 0.415 & 0.707 \\
+GCN & 0.763 $\pm$ 0.032 & 0.507 $\pm$ 0.050 & 0.608 $\pm$ 0.061 & 0.548 $\pm$ 0.011 & 0.786 $\pm$ 0.009 \\
+GAT & 0.741 $\pm$ 0.014 & 0.462 $\pm$ 0.021 & 0.593 $\pm$ 0.027 & 0.519 $\pm$ 0.011 & 0.785 $\pm$ 0.006 \\
+TGAT & 0.782 $\pm$ 0.047 & 0.570 $\pm$ 0.097 & 0.560 $\pm$ 0.091 & 0.549 $\pm$ 0.012 & 0.804 $\pm$ 0.005 \\
+TGN & 0.779 $\pm$ 0.022 & 0.535 $\pm$ 0.046 & 0.548 $\pm$ 0.023 & 0.540 $\pm$ 0.023 & 0.800 $\pm$ 0.008 \\
+DySAT & 0.741 $\pm$ 0.014 & 0.462 $\pm$ 0.021 & 0.593 $\pm$ 0.027 & 0.519 $\pm$ 0.011 & 0.785 $\pm$ 0.006 \\
+DyGFormer & 0.393 $\pm$ 0.029 & 0.270 $\pm$ 0.005 & 0.928 $\pm$ 0.039 & 0.418 $\pm$ 0.003 & 0.625 $\pm$ 0.029 \\
+GraphMixer & 0.793 $\pm$ 0.132 & 0.626 $\pm$ 0.218 & 0.688 $\pm$ 0.065 & 0.641 $\pm$ 0.156 & 0.830 $\pm$ 0.143 \\
+RAPT-GNN & \textbf{0.886 $\pm$ 0.003**} & \textbf{0.760 $\pm$ 0.033**} & \textbf{0.757 $\pm$ 0.042**} & \textbf{0.757 $\pm$ 0.006**} & \textbf{0.936 $\pm$ 0.001**} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Risk path recall and lead time.}
+\label{tab:paths}
+\begin{tabular}{lcc}
+\hline
+Method & RPR-F1 & Avg. lead time (h) \\
+\hline
+GCN & 0.024 & 558.627 \\
+TGAT & 0.020 & 568.794 \\
+DyGFormer & 0.065 & 514.915 \\
+RAPT-GNN & \textbf{0.041**} & \textbf{503.467**} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Ablation results.}
+\label{tab:ablation}
+\begin{tabular}{lccc}
+\hline
+Variant & Accuracy & F1 & AUC \\
+\hline
+RAPT-GNN & \textbf{0.885 $\pm$ 0.003**} & \textbf{0.756 $\pm$ 0.006**} & \textbf{0.936 $\pm$ 0.001**} \\
+w/o RPEM & 0.885 $\pm$ 0.001 & 0.754 $\pm$ 0.012 & 0.934 $\pm$ 0.003 \\
+w/o time decay & 0.885 $\pm$ 0.002 & 0.764 $\pm$ 0.004 & 0.935 $\pm$ 0.002 \\
+w/o risk weight & 0.886 $\pm$ 0.005 & 0.758 $\pm$ 0.001 & 0.934 $\pm$ 0.001 \\
+post-hoc weighting & 0.816 $\pm$ 0.061 & 0.607 $\pm$ 0.107 & 0.799 $\pm$ 0.081 \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,32 @@
+# RAPT-GNN configuration / RAPT-GNN配置
+dataset:
+  node_num: 3000          # demo scale; full scale: 10000
+  event_num: 100000       # demo scale; full scale: 500000
+  days: 365
+  tau: 0.2                # label aggregation threshold τ (Eq. 1)
+  eta: 0.01               # distance decay in A_r (Eq. 7)
+model:
+  hidden_dim: 64          # demo; full paper: 128
+  time_dim: 16
+  heads: 4                # demo; full paper: 8
+  layers: 3
+  dropout: 0.2
+training:
+  epochs: 150
+  patience: 25
+  lr: 0.001             # restored after stability fixes (residual + tanh-bounded injection + ZNorm)
+  weight_decay: 0.0005
+risk:
+  lambda_time: 0.01       # λ (time decay, Theorem 2)
+  gamma: 1.0              # γ (risk amplification)
+  beta: 0.5               # β (fusion coefficient, Eq. 9)
+  K: 3                    # propagation steps (Remark 3: K ≥ 2.9)
+  delta: 0.05             # spectral safety margin (Remark 2)
+loss:
+  lambda1: 0.1            # L_risk weight
+  lambda2: 0.01           # L_path weight
+evaluation:
+  seeds: [42, 2023, 2024]   # demo scale: 3 seeds; full scale: [42, 2023, 2024, 2025, 2026]
+  top_w: 3                # path tracing width ω
+  depth: 3                # path tracing depth D_p
+device: cpu
